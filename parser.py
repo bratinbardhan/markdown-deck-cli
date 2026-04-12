@@ -14,14 +14,26 @@ def render_inline(text):
 def render_slide(chunk):
     lines = chunk.splitlines()
     out = []
+    in_list = False
     for line in lines:
         s = line.strip()
         if not s:
             continue
+        if s.startswith("- ") or s.startswith("* "):
+            if not in_list:
+                out.append("<ul>")
+                in_list = True
+            out.append(f"<li>{render_inline(s[2:])}</li>")
+            continue
+        if in_list:
+            out.append("</ul>")
+            in_list = False
         if s.startswith("# "):
             out.append(f"<h1>{render_inline(s[2:])}</h1>")
         elif s.startswith("## "):
             out.append(f"<h2>{render_inline(s[3:])}</h2>")
         else:
             out.append(f"<p>{render_inline(s)}</p>")
+    if in_list:
+        out.append("</ul>")
     return "\n".join(out)
