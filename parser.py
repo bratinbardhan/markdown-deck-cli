@@ -8,7 +8,10 @@ def split_slides(md_text):
 
 
 def render_inline(text):
-    return html.escape(text)
+    safe = html.escape(text)
+    safe = re.sub(r"`([^`]+)`", r"<code>\1</code>", safe)
+    safe = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", safe)
+    return safe
 
 
 def render_slide(chunk):
