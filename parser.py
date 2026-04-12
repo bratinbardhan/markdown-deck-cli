@@ -33,6 +33,8 @@ def render_slide(chunk):
             in_list = False
         if s.startswith("# "):
             out.append(f"<h1>{render_inline(s[2:])}</h1>")
+        elif s.startswith("> "):
+            out.append(f"<blockquote>{render_inline(s[2:])}</blockquote>")
         elif s.startswith("## "):
             out.append(f"<h2>{render_inline(s[3:])}</h2>")
         else:
