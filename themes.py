@@ -45,5 +45,6 @@ def build_css(theme_name="ivory"):
     h2 {{ margin-top: 0; font-size: 1.6rem; }}
     li {{ margin: 10px 0; font-size: 1.15rem; }}
     code {{ background: {t['bg']}; padding: 2px 6px; border-radius: 5px; }}
+    blockquote {{ border-left: 3px solid {t['accent']}; margin: 16px 0; padding: 6px 16px; color: {t['muted']}; }}
     .hud {{ position: fixed; bottom: 18px; right: 24px; color: {t['muted']}; font-size: 0.9rem; }}
     """
