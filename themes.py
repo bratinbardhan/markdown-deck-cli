@@ -1,4 +1,12 @@
 THEMES = {
+    "slate": {
+        "bg": "#F4F6F8",
+        "card": "#FFFFFF",
+        "ink": "#1C2430",
+        "muted": "#5C6B7A",
+        "accent": "#2B59C3",
+        "border": "#DCE2EA",
+    },
     "ivory": {
         "bg": "#F9F6F0",
         "card": "#FFFFFF",
