@@ -31,6 +31,8 @@ def build_html(slides_html, title, css):
     document.addEventListener("keydown", (e) => {{
       if (e.key === "ArrowRight" || e.key === " ") show(idx + 1);
       if (e.key === "ArrowLeft") show(idx - 1);
+      if (e.key === "Home") show(0);
+      if (e.key === "End") show(slides.length - 1);
     }});
   </script>
 </body>
