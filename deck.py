@@ -24,6 +24,8 @@ def main():
     ap.add_argument("--theme", default="ivory", choices=["ivory", "slate"])
     args = ap.parse_args()
 
+    if not os.path.isfile(args.input):
+        raise SystemExit(f'Input file not found: {args.input}')
     out = args.output or (os.path.splitext(args.input)[0] + ".html")
     title = args.title or os.path.splitext(os.path.basename(args.input))[0]
     compile_deck(args.input, out, title, args.theme)
