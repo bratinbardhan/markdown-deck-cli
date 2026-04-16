@@ -27,6 +27,7 @@ def build_html(slides_html, title, css):
       idx = Math.max(0, Math.min(slides.length - 1, n));
       slides.forEach((s, i) => s.classList.toggle("active", i === idx));
       hud.textContent = (idx + 1) + " / " + slides.length;
+      history.replaceState(null, "", "#" + (idx + 1));
     }}
     document.addEventListener("keydown", (e) => {{
       if (e.key === "ArrowRight" || e.key === " ") show(idx + 1);
