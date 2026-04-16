@@ -14,5 +14,11 @@ class ParserTests(unittest.TestCase):
         self.assertIn("</ul>", out)
 
 
+    def test_inline_escaping_and_code(self):
+        out = render_inline("Use `a < b` and **care**")
+        self.assertIn("<code>a &lt; b</code>", out)
+        self.assertIn("<strong>care</strong>", out)
+
+
 if __name__ == "__main__":
     unittest.main()
