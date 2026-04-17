@@ -47,4 +47,5 @@ def build_css(theme_name="ivory"):
     code {{ background: {t['bg']}; padding: 2px 6px; border-radius: 5px; }}
     blockquote {{ border-left: 3px solid {t['accent']}; margin: 16px 0; padding: 6px 16px; color: {t['muted']}; }}
     .hud {{ position: fixed; bottom: 18px; right: 24px; color: {t['muted']}; font-size: 0.9rem; }}
+    @media print {{ .slide {{ display: block; page-break-after: always; border: none; }} .hud {{ display: none; }} }}
     """
