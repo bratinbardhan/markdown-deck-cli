@@ -29,6 +29,7 @@ def build_html(slides_html, title, css):
       hud.textContent = (idx + 1) + " / " + slides.length;
       history.replaceState(null, "", "#" + (idx + 1));
     }}
+    document.body.addEventListener("dblclick", () => show(idx + 1));
     document.addEventListener("keydown", (e) => {{
       if (e.key === "ArrowRight" || e.key === " ") show(idx + 1);
       if (e.key === "ArrowLeft") show(idx - 1);
