@@ -22,7 +22,8 @@ def build_html(slides_html, title, css):
   <script>
     const slides = [...document.querySelectorAll(".slide")];
     const hud = document.getElementById("hud");
-    let idx = 0;
+    let idx = Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1);
+    if (idx > 0 && idx < slides.length) {{ slides[0].classList.remove("active"); slides[idx].classList.add("active"); hud.textContent = (idx + 1) + " / " + slides.length; }}
     function show(n) {{
       idx = Math.max(0, Math.min(slides.length - 1, n));
       slides.forEach((s, i) => s.classList.toggle("active", i === idx));
