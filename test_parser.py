@@ -20,5 +20,10 @@ class ParserTests(unittest.TestCase):
         self.assertIn("<strong>care</strong>", out)
 
 
+    def test_blockquote_render(self):
+        out = render_slide("> Keep slides short")
+        self.assertEqual(out, "<blockquote>Keep slides short</blockquote>")
+
+
 if __name__ == "__main__":
     unittest.main()
